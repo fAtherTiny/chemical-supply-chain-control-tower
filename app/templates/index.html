@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A synthetic chemical materials supply planning scenario.">
+  <title>Chemical Supply Chain Control Tower</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Supply Chain Control Tower home">
+      <span class="brand-mark">FC</span><span>FLOW / CONTROL <small>CHEMICAL SUPPLY CHAIN</small></span>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span> SCENARIO MODE · SYNTHETIC DATA</div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">MATERIALS / PLAN AHEAD</p>
+        <h1>See the gap<br><em>before it arrives.</em></h1>
+        <p class="intro-copy">Explore how a delivery delay can change stock cover against a fictional production plan. The arithmetic stays visible so planners can challenge it.</p>
+      </div>
+      <div class="intro-note"><span class="note-icon">i</span><p>A planning conversation starter—not a procurement recommendation. Confirm stock, demand and delivery dates with the source systems.</p></div>
+    </section>
+    <section class="scenario panel">
+      <div class="scenario-title"><div><p class="eyebrow">WHAT-IF EXERCISE</p><h2>Push inbound deliveries back</h2></div><strong><span id="delay-value">0</span><small> days</small></strong></div>
+      <label for="delay-slider">Assumed delay for all inbound orders</label>
+      <input id="delay-slider" type="range" min="0" max="14" value="0">
+      <div class="range-labels"><span>On schedule</span><span>+14 days</span></div>
+    </section>
+    <section class="metrics" aria-label="Supply planning summary">
+      <article class="metric-card"><span>MATERIALS IN VIEW</span><strong id="material-count">—</strong><small>Linked to demo purchase orders</small></article>
+      <article class="metric-card attention"><span>ARRIVAL GAP</span><strong id="risk-count">—</strong><small>Projected to run short before arrival</small></article>
+      <article class="metric-card watch"><span>WATCH</span><strong id="watch-count">—</strong><small>Cover is close to arrival timing</small></article>
+      <article class="metric-card"><span>COVERED</span><strong id="covered-count">—</strong><small>Stock covers expected arrival</small></article>
+    </section>
+    <section class="workspace">
+      <div class="panel materials-panel">
+        <div class="panel-head"><div><p class="eyebrow">MATERIAL POSITION</p><h2>Incoming supply</h2></div><span id="result-count" class="record-count"></span></div>
+        <div class="filters">
+          <label class="sr-only" for="status-filter">Filter material status</label>
+          <select id="status-filter"><option value="">All positions</option><option>At risk</option><option>Watch</option><option>Covered</option></select>
+          <label class="sr-only" for="material-search">Search material</label>
+          <input id="material-search" type="search" placeholder="Search material or supplier">
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>MATERIAL</th><th>SUPPLIER</th><th>COVER</th><th>ARRIVES</th><th>POSITION</th></tr></thead><tbody id="material-rows"></tbody></table></div>
+        <p id="list-error" class="error" role="alert" hidden></p>
+      </div>
+      <aside class="panel detail-panel" aria-live="polite"><p class="eyebrow">POSITION DETAIL</p><div id="material-detail"><p class="placeholder">Choose a material to see the assumptions behind its arrival gap.</p></div></aside>
+    </section>
+    <footer><span>Independent concept demo · fictional suppliers, stock and demand</span><span>No ERP connection · no order placement</span></footer>
+  </main>
+</body>
+</html>
